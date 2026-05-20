@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard de Personajes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Prueba Tecnica Full Stack</p>
+        <h1>Pipeline ETL + API + Dashboard</h1>
+        <p class="subtitle">
+          Datos de SWAPI extraidos, transformados en Python, cargados en SQLite y expuestos por FastAPI.
+        </p>
+      </section>
+
+      <section class="kpis" id="kpis"></section>
+
+      <section class="charts">
+        <article class="panel">
+          <h2>Personajes por genero</h2>
+          <canvas id="genderChart"></canvas>
+        </article>
+        <article class="panel">
+          <h2>Top planetas de origen</h2>
+          <canvas id="homeworldChart"></canvas>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Top personajes por apariciones</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Personaje</th>
+                <th>Planeta</th>
+                <th>Peliculas</th>
+              </tr>
+            </thead>
+            <tbody id="topBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Listado de personajes</h2>
+        <div class="filters">
+          <input id="searchInput" type="text" placeholder="Buscar por nombre..." />
+          <input id="minHeightInput" type="number" min="1" placeholder="Altura minima" />
+          <input id="maxHeightInput" type="number" min="1" placeholder="Altura maxima" />
+          <button id="searchButton">Filtrar</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Genero</th>
+                <th>Planeta</th>
+                <th>Altura (cm)</th>
+                <th>Masa (kg)</th>
+                <th>Peliculas</th>
+              </tr>
+            </thead>
+            <tbody id="peopleBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

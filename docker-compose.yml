@@ -1,0 +1,26 @@
+services:
+  etl:
+    build: .
+    command: ["python", "-m", "etl.run_etl", "--db-path", "data/swapi.db"]
+    volumes:
+      - ./data:/app/data
+
+  api:
+    build: .
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      etl:
+        condition: service_completed_successfully
+
+  frontend:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - api
