@@ -38,6 +38,10 @@ flowchart LR
 - `GET /stats/homeworld?limit=10`
 - `GET /stats/top-by-films?limit=5`
 
+## Documentacion adicional
+- Documento tecnico: `docs/technical_document.md`
+- Guion de presentacion: `docs/presentation_outline.md`
+
 ## Como ejecutarlo (sin Docker)
 1. Crear entorno virtual e instalar dependencias:
 ```bash
